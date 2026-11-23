@@ -153,3 +153,22 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 @media(max-width:720px){.header-contact{grid-column:2;grid-row:1}.home-heading>p br{display:block}}
+
+/* Supported browsers dissolve between pages while carrying the wordmark through. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .logo,
+  .screening-brand {
+    view-transition-name: portfolio-wordmark;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(portfolio-wordmark) {
+    animation-duration: 300ms;
+    animation-timing-function: cubic-bezier(.22, .8, .24, 1);
+  }
+}

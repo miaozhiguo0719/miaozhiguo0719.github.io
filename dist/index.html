@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="苗志国（Daydreamer）的个人网站，收录自然风光、人文纪实摄影，以及视频与数字创作记录。" />
-    <meta name="theme-color" content="#f7f7f5" />
+    <meta name="theme-color" content="#090a0c" />
     <meta name="author" content="苗志国" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://miaozhiguo0719.github.io/" />
@@ -14,17 +14,18 @@
     <meta property="og:title" content="苗志国（Daydreamer）｜摄影与影像创作" />
     <meta property="og:description" content="自然风光、人文纪实，以及正在发生的视频与数字创作。" />
     <meta property="og:url" content="https://miaozhiguo0719.github.io/" />
-    <meta property="og:image" content="https://miaozhiguo0719.github.io/assets/photos/07-milky-way.webp" />
+    <meta property="og:image" content="https://miaozhiguo0719.github.io/assets/photos/06-moon-flight.webp" />
     <meta property="profile:first_name" content="志国" />
     <meta property="profile:last_name" content="苗" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="苗志国（Daydreamer）｜摄影与影像创作" />
     <meta name="twitter:description" content="自然风光、人文纪实，以及正在发生的视频与数字创作。" />
-    <meta name="twitter:image" content="https://miaozhiguo0719.github.io/assets/photos/07-milky-way.webp" />
+    <meta name="twitter:image" content="https://miaozhiguo0719.github.io/assets/photos/06-moon-flight.webp" />
     <title>苗志国（Daydreamer）｜摄影与影像创作</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23181818'/%3E%3Cpath d='M16 43V20h6l10 14 10-14h6v23h-7V31l-9 12-9-12v12z' fill='%23fff'/%3E%3Ccircle cx='49' cy='15' r='5' fill='%234aa8ff'/%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="./styles.css?v=20261030-1" />
-    <script src="./main.js?v=20261030-1" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261123" />
+    <link rel="stylesheet" href="./screening.css?v=20261123" />
+    <script src="./screening.js?v=20261123" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -48,27 +49,95 @@
       }
     </script>
   </head>
-<body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><a class="logo" href="./index.html" aria-label="Daydreamer，返回首页">Daydreamer<span>.</span></a><nav aria-label="主导航"><a href="./index.html" aria-current="page">首页</a><a href="./works.html">作品</a><a href="./design.html">设计</a><a href="./now.html">AI 视频</a><a href="./about.html">关于</a></nav><a class="header-contact" href="mailto:2466256412@qq.com">联系我 <span aria-hidden="true">↗</span></a></header>
-<main id="main" class="site-main home-page">
-  <section class="home-hero" aria-labelledby="home-title">
-    <div class="home-heading">
-      <h1 id="home-title">摄影与影像</h1>
-      <p>苗志国 / Daydreamer<br />在成都读广告学。拍照，也把想法做成视频。</p>
+<body class="screening-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="screening-header">
+    <a class="screening-brand" href="./index.html" aria-label="Daydreamer，返回首页">Daydreamer<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="./index.html" aria-current="page">首页</a>
+      <a href="./works.html">作品</a>
+      <a href="./design.html">设计</a>
+      <a href="./now.html">AI 视频</a>
+      <a href="./about.html">关于</a>
+    </nav>
+    <a class="screening-contact" href="mailto:2466256412@qq.com">联系我</a>
+  </header>
+
+  <main id="main">
+    <section class="screening-hero" aria-labelledby="screening-title">
+      <figure class="moon-stage">
+        <img src="./assets/photos/06-moon-flight.webp" alt="一架飞机从金色满月前掠过" width="1180" height="1180" fetchpriority="high" />
+        <figcaption><a href="./works.html#in-transit">《掠过月亮》</a></figcaption>
+      </figure>
+      <div class="screening-wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="screening-title">Daydreamer.</h1>
+          <p>苗志国的摄影、设计与影像</p>
+          <a class="screening-action" href="#selected">浏览精选作品 <span class="down-mark" aria-hidden="true"></span></a>
+        </div>
+        <div class="hero-foot">
+          <a href="./about.html">苗志国 · 成都</a>
+          <span class="hero-foot-line" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="exhibition screening-wrap" id="selected" aria-labelledby="exhibition-title">
+      <header class="exhibition-heading">
+        <h2 id="exhibition-title">精选作品</h2>
+        <p>从舷窗外的光，到一台用来低头取景的相机。</p>
+      </header>
+      <div class="exhibition-layout">
+        <div class="exhibit-tabs" data-exhibit-tabs role="tablist" aria-label="选择作品类别" hidden>
+          <button type="button" id="tab-photo" role="tab" aria-controls="exhibit-photo" aria-selected="true"><span>摄影</span><small>三组摄影系列</small></button>
+          <button type="button" id="tab-design" role="tab" aria-controls="exhibit-design" aria-selected="false" tabindex="-1"><span>设计</span><small>两组概念提案</small></button>
+          <button type="button" id="tab-film" role="tab" aria-controls="exhibit-film" aria-selected="false" tabindex="-1"><span>AI 视频</span><small>三条摄影教程</small></button>
+        </div>
+        <div class="exhibit-stage" data-exhibit-stage>
+          <article class="exhibit-panel" id="exhibit-photo" aria-labelledby="exhibit-photo-title">
+            <a class="exhibit-image exhibit-image-photo" href="./works.html#in-transit" aria-label="查看摄影系列：飞行与远方">
+              <img src="./assets/photos/01-in-transit.webp" alt="机翼越过蓝色天空与晚霞" width="2000" height="1437" loading="lazy" />
+            </a>
+            <div class="exhibit-caption">
+              <div><h3 id="exhibit-photo-title">飞行与远方</h3><p>从舷窗、天空与夜色里，找另一种观看距离。</p></div>
+              <a class="exhibit-link" href="./works.html">查看摄影作品</a>
+            </div>
+          </article>
+          <article class="exhibit-panel" id="exhibit-design" aria-labelledby="exhibit-design-title">
+            <a class="exhibit-image exhibit-image-design" href="./design-duo.html" aria-label="查看设计案例：WAIST 腰平相机">
+              <img src="./assets/design/waist-keyvisual.webp" alt="WAIST 腰平相机概念图，90° 折叠的设备在下方屏幕取景" width="1600" height="1200" loading="lazy" />
+            </a>
+            <div class="exhibit-caption">
+              <div><h3 id="exhibit-design-title">WAIST / 腰平相机</h3><p>折叠九十度，低头构图。</p></div>
+              <a class="exhibit-link" href="./design.html">查看设计项目</a>
+            </div>
+          </article>
+          <article class="exhibit-panel" id="exhibit-film" aria-labelledby="exhibit-film-title">
+            <a class="exhibit-image exhibit-image-film" href="./now.html" aria-label="观看 AI 摄影教程">
+              <img src="./assets/videos/photography-aperture-poster.jpg" alt="光圈教程封面，一朵花与虚化光斑" width="810" height="1440" loading="lazy" />
+              <span class="film-motif" aria-hidden="true">光圈<br />快门<br />ISO</span>
+            </a>
+            <div class="exhibit-caption">
+              <div><h3 id="exhibit-film-title">把摄影原理做成动画</h3><p>三条短片，分别讲光圈、快门和 ISO。</p></div>
+              <a class="exhibit-link" href="./now.html">观看摄影教程</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="screening-footer">
+    <div class="screening-wrap screening-footer-inner">
+      <div>
+        <p class="footer-name">苗志国 <span>Daydreamer</span></p>
+        <p>在成都读广告学，拍照，也把想法做成视频。</p>
+      </div>
+      <div class="footer-contacts">
+        <a href="./about.html">关于我</a>
+        <a href="mailto:2466256412@qq.com">2466256412@qq.com</a>
+      </div>
     </div>
-    <div class="home-selection">
-      <a class="feature-photo" href="./works.html#in-transit">
-        <div class="feature-frame"><img src="./assets/photos/01-in-transit.webp" alt="飞机机翼划过蓝色天空与暖色天际线" width="2000" height="1437" fetchpriority="high" /></div>
-        <div class="feature-caption"><h2>飞行与远方</h2><span>摄影 / 自然与旅途</span></div>
-      </a>
-      <a class="moon-photo" href="./works.html#in-transit">
-        <div class="moon-frame"><img src="./assets/photos/06-moon-flight.webp" alt="飞机剪影从月亮前掠过" width="1180" height="1180" /></div>
-        <div class="moon-caption"><span>掠过月亮</span><span>摄影</span></div>
-      </a>
-      <a class="home-film" href="./now.html">
-        <img src="./assets/videos/photography-aperture-poster.jpg" alt="光圈教程的花朵与虚化光斑封面" width="810" height="1440" />
-        <div><h2>把摄影原理<br />做成动画。</h2><span>光圈、快门、ISO</span><span class="film-entry">观看三条短片</span></div>
-      </a>
-    </div>
-    <div class="home-bottom"><p>12 张摄影，3 条 AI 短片</p><div><a href="./design.html">设计作品</a><a href="./works.html">全部作品</a><a href="./about.html">关于志国</a></div></div>
-  </section>
-</main><footer class="site-footer"><a href="./about.html">苗志国 / Daydreamer</a><span>摄影 / 设计 / 视频</span><a href="mailto:2466256412@qq.com">2466256412@qq.com</a></footer></body></html>
+  </footer>
+</body>
+</html>

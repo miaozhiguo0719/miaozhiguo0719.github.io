@@ -1,0 +1,170 @@
+/* Motion for the portfolio's exhibitions: frames arrive first, captions follow. */
+:root {
+  --editorial-duration: 880ms;
+  --editorial-caption-duration: 660ms;
+  --editorial-control-duration: 260ms;
+  --editorial-ease: cubic-bezier(.22, 1, .36, 1);
+  --editorial-rise: 24px;
+}
+
+/* Content is visible until the script has installed its observer successfully. */
+html.editorial-motion [data-editorial-motion] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--editorial-duration) var(--editorial-ease),
+    translate var(--editorial-duration) var(--editorial-ease);
+  transition-delay: var(--editorial-delay, 0ms);
+}
+
+html.editorial-motion [data-editorial-motion="pending"] {
+  opacity: 0;
+  translate: 0 var(--editorial-rise);
+}
+
+html.editorial-motion [data-editorial-kind="caption"] {
+  --editorial-rise: 12px;
+  transition-duration: var(--editorial-caption-duration);
+}
+
+html.editorial-motion [data-editorial-kind="heading"] {
+  --editorial-rise: 18px;
+}
+
+/* Keyboard access never waits for an entrance. */
+html.editorial-motion [data-editorial-motion]:focus-within {
+  opacity: 1;
+  translate: 0 0;
+  transition: none;
+}
+
+.site-header nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--space-2xs);
+  bottom: 5px;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--editorial-control-duration) var(--editorial-ease);
+}
+
+.site-header nav a[aria-current]::after,
+.site-header nav a:hover::after,
+.site-header nav a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.site-header nav a:hover {
+  text-decoration: none;
+}
+
+.album-card,
+.design-project,
+.copy-email,
+.film-playlist button,
+.icon-button,
+.design-viewer button,
+.design-prototype > a {
+  transition:
+    background-color var(--editorial-control-duration) var(--editorial-ease),
+    color var(--editorial-control-duration) var(--editorial-ease);
+}
+
+.album-card:focus-visible,
+.design-project:focus-visible,
+.copy-email:focus-visible,
+.film-playlist button:focus-visible,
+.icon-button:focus-visible,
+.design-viewer button:focus-visible,
+.design-prototype > a:focus-visible {
+  transition: none;
+}
+
+.photo-hint {
+  translate: 0 5px;
+  transition:
+    opacity var(--editorial-control-duration) var(--editorial-ease),
+    translate var(--editorial-control-duration) var(--editorial-ease);
+}
+
+.photo-open:hover .photo-hint,
+.photo-open:focus-visible .photo-hint {
+  translate: 0 0;
+}
+
+.film-notes summary > span {
+  transition: transform 380ms var(--editorial-ease);
+}
+
+.lightbox[open] .lightbox-stage > img,
+.design-viewer[open] .design-viewer-stage > img {
+  animation: editorial-viewer-enter 660ms var(--editorial-ease) both;
+}
+
+.lightbox[open] .lightbox-bar,
+.lightbox[open] .lightbox-foot,
+.design-viewer[open] .design-viewer-top,
+.design-viewer[open] #design-viewer-count {
+  animation: editorial-viewer-chrome 400ms var(--editorial-ease) both;
+}
+
+@keyframes editorial-viewer-enter {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes editorial-viewer-chrome {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (pointer: coarse) {
+  .photo-hint { translate: 0 0; }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --editorial-duration: 700ms;
+    --editorial-caption-duration: 560ms;
+    --editorial-rise: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.editorial-motion [data-editorial-motion],
+  html.editorial-motion [data-editorial-motion="pending"] {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+    transition-delay: 0ms;
+  }
+
+  .photo-hint {
+    translate: 0 0;
+    transition: none;
+  }
+
+  .site-header nav a::after,
+  .album-card,
+  .design-project,
+  .copy-email,
+  .film-playlist button,
+  .icon-button,
+  .design-viewer button,
+  .design-prototype > a,
+  .film-notes summary > span {
+    transition: none;
+  }
+
+  .lightbox[open] .lightbox-stage > img,
+  .lightbox[open] .lightbox-bar,
+  .lightbox[open] .lightbox-foot,
+  .design-viewer[open] .design-viewer-stage > img,
+  .design-viewer[open] .design-viewer-top,
+  .design-viewer[open] #design-viewer-count {
+    animation: none;
+  }
+}
