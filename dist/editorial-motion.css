@@ -38,29 +38,6 @@ html.editorial-motion [data-editorial-motion]:focus-within {
   transition: none;
 }
 
-.site-header nav a::after {
-  content: "";
-  position: absolute;
-  inset-inline: var(--space-2xs);
-  bottom: 5px;
-  height: 1px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: right center;
-  transition: transform var(--editorial-control-duration) var(--editorial-ease);
-}
-
-.site-header nav a[aria-current]::after,
-.site-header nav a:hover::after,
-.site-header nav a:focus-visible::after {
-  transform: scaleX(1);
-  transform-origin: left center;
-}
-
-.site-header nav a:hover {
-  text-decoration: none;
-}
-
 .album-card,
 .design-project,
 .copy-email,
@@ -147,7 +124,6 @@ html.editorial-motion [data-editorial-motion]:focus-within {
     transition: none;
   }
 
-  .site-header nav a::after,
   .album-card,
   .design-project,
   .copy-email,
