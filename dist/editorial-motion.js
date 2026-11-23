@@ -14,7 +14,7 @@
     ["caption", ".compact-heading > p, .design-heading > p, .design-case-heading > p, .design-case-heading .case-facts, .album-heading > p"],
     ["frame", ".album-cover, .album-photos .photo-open, .design-project-art, .design-case-gallery .design-zoom, .film-screen, .about-portrait > img, .editing-study video"],
     ["caption", ".album-card-title, .album-card > p, .album-photos figcaption, .design-project-title, .design-project-description, .design-case-gallery figcaption, .about-portrait figcaption"],
-    ["text", ".study-copy, .film-information, .about-text > h2, .about-text > p, .about-text > .inline-link, .about-facts, .contact-block, .design-brief, .design-prototype, .design-decisions article, .design-provenance, .design-credit-line"],
+    ["text", ".study-copy, .film-information, .about-text > h2, .about-text > p, .about-text > .inline-link, .about-facts, .profile-contact-intro, .design-brief, .design-prototype, .design-decisions article, .design-provenance, .design-credit-line"],
   ];
 
   const isShown = element => !element.closest("[hidden]") && element.getClientRects().length > 0;
@@ -93,6 +93,7 @@
   });
 
   main.addEventListener("focusin", event => {
+    if (!event.target.matches(":focus-visible")) return;
     const element = event.target.closest("[data-editorial-motion]");
     if (element) reveal(element, true);
   });

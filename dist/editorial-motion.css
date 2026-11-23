@@ -32,7 +32,8 @@ html.editorial-motion [data-editorial-kind="heading"] {
 }
 
 /* Keyboard access never waits for an entrance. */
-html.editorial-motion [data-editorial-motion]:focus-within {
+html.editorial-motion [data-editorial-motion]:has(:focus-visible),
+html.editorial-motion [data-editorial-motion]:focus-visible {
   opacity: 1;
   translate: 0 0;
   transition: none;
