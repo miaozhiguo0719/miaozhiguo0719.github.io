@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1036 200" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="alloy" x2=".08" y2="1">
+    <stop stop-color="#fff8f3"/><stop offset=".46" stop-color="#f4e9e1"/>
+    <stop offset=".85" stop-color="#ddbab1"/><stop offset="1" stop-color="#b7827c"/>
+  </linearGradient>
+</defs>
+<g fill="url(#alloy)" transform="translate(47 0) skewX(-13)" fill-rule="evenodd">
+  <path d="M0 198v-48h118q12 0 12-12t-12-12H60Q0 126 0 67 0 2 64 2h128v48H74Q62 50 62 62t12 12h59q60 0 60 58 0 66-65 66Z"/>
+  <path d="M203 2h64v127q0 17 17 17h26q17 0 17-17V2h64v133q0 63-66 63h-56q-66 0-66-63Z"/>
+  <path d="M403 198V2h128q65 0 65 72 0 71-65 71h-64v53Zm64-148v47h43q21 0 21-23t-21-24Z"/>
+  <path d="M605 198V2h128q65 0 65 64 0 47-40 59l43 73h-73l-35-63h-24v63Zm64-148v41h44q20 0 20-21 0-20-20-20Z"/>
+  <path d="m794 198 70-196h85l75 196h-70l-9-29h-75l-10 29Zm91-76h44l-22-71Z" transform="translate(45) scale(.958 1)"/>
+</g></svg>

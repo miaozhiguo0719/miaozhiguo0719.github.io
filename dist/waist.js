@@ -1,60 +1,69 @@
-(() => {
-  const scene = document.querySelector('#waist-scene');
-  if (!scene) return;
-  const looks = {
-    classic: { name: 'CLASSIC 400', filter: 'sepia(0.14) saturate(0.88) contrast(1.03)' },
-    fade: { name: 'FADE 200', filter: 'sepia(0.18) saturate(0.65) contrast(0.88)' },
-    mono: { name: 'MONO 100', filter: 'grayscale(1) contrast(1.12)' }
-  };
-  const ev = document.querySelector('#waist-ev');
-  const shutter = document.querySelector('.waist-shutter');
-  const thumb = document.querySelector('.waist-thumb');
-  const review = document.querySelector('.waist-review');
-  const status = document.querySelector('.waist-status');
-  let selected = 'classic', count = 0, lastPhoto = null;
-  const evLabel = () => (Number(ev.value) > 0 ? '+' : '') + Number(ev.value).toFixed(1) + ' EV';
-  const filter = () => looks[selected].filter + ' brightness(' + Math.pow(2, Number(ev.value)).toFixed(3) + ')';
-  function update() {
-    scene.style.filter = filter();
-    document.querySelector('#waist-current-look').textContent = looks[selected].name;
-    document.querySelector('#waist-ev-value').textContent = evLabel();
-    document.querySelectorAll('[data-look]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.look === selected)));
-  }
-  document.querySelectorAll('[data-look]').forEach(button => button.addEventListener('click', () => { selected = button.dataset.look; update(); }));
-  ev.addEventListener('input', update);
-  shutter.addEventListener('click', async () => {
-    try {
-      await scene.decode();
-      const canvas = document.createElement('canvas');
-      canvas.width = 1200; canvas.height = 900;
-      const ctx = canvas.getContext('2d');
-      const cropRatio = 4 / 3, sourceRatio = scene.naturalWidth / scene.naturalHeight;
-      const sw = sourceRatio > cropRatio ? scene.naturalHeight * cropRatio : scene.naturalWidth;
-      const sh = sourceRatio > cropRatio ? scene.naturalHeight : scene.naturalWidth / cropRatio;
-      ctx.filter = filter();
-      ctx.drawImage(scene, (scene.naturalWidth - sw) / 2, (scene.naturalHeight - sh) / 2, sw, sh, 0, 0, canvas.width, canvas.height);
-      lastPhoto = { src: canvas.toDataURL('image/png'), label: looks[selected].name + ' / ' + evLabel() };
-      thumb.querySelector('img').src = lastPhoto.src;
-      thumb.disabled = false;
-      count += 1;
-      document.querySelector('#waist-count').textContent = String(count).padStart(2, '0');
-      status.textContent = '已拍摄。点击左侧缩略图回看。';
-      const finder = document.querySelector('.waist-finder');
-      finder.classList.remove('flash');
-      void finder.offsetWidth;
-      finder.classList.add('flash');
-    } catch {
-      status.textContent = '演示照片还在载入，请稍后重试。';
+const scene = one('.viewfinder img');
+const frames = ['08-old-building','02-squirrel','01-in-transit','11-tree-light'];
+const looks = {
+  classic:['400','Classic','sepia(.12) saturate(.92) contrast(1.06)'],
+  fade:['200','Soft','sepia(.23) saturate(.65) contrast(.82)'],
+  mono:['100','Mono','grayscale(1) contrast(1.15)']
+};
+let frame=0, look='classic', photoUrl;
+const angle = one('#angle'), ev = one('#ev');
+const shutter = one('#shutter');
+function exposure(){
+  return (ev.value>0 ? '+' : '') + ev.value + ' EV';
+}
+function adjust(){
+  one('.fold').style.setProperty('--open',angle.value+'deg');
+  one('.lid i').textContent=one('[for=angle]').textContent=angle.value+'°';
+  one('.camera-ui span').textContent=one('[for=ev]').textContent=exposure();
+  one('.camera-ui b').textContent=looks[look][0];
+  scene.style.filter=looks[look][2]+' brightness('+Math.pow(2, Number(ev.value))+')';
+  all('[data-look]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.look===look)));
+}
+angle.oninput=ev.oninput=adjust;
+all('[data-look]').forEach(b=>b.onclick=()=>{look=b.dataset.look;adjust()});
+one('#scene').onclick=()=>{
+  frame=(frame+1)%frames.length;
+  scene.src='./assets/photos/'+frames[frame]+'.webp';
+  if(!reduced.matches)scene.animate([{opacity:0},{opacity:1}],{duration:450});
+};
+shutter.onclick=async ()=>{
+  shutter.disabled=true;
+  try{
+    await scene.decode();
+    const canvas=document.createElement('canvas');
+    canvas.width=1440;
+    canvas.height=1080;
+    const ctx=canvas.getContext('2d');
+    const w=Math.min(scene.naturalHeight*4/3, scene.naturalWidth),h=w*.75;
+    ctx.filter=scene.style.filter;
+    ctx.drawImage(scene,(scene.naturalWidth-w)/2,(scene.naturalHeight-h)/2,w,h,0,0,1440,1080);
+    // Implement the same color operations in browsers without Canvas filters.
+    if (!('filter' in CanvasRenderingContext2D.prototype)){
+      const pixels=ctx.getImageData(0,0,1440,1080),data=pixels.data;
+      const [sep,sat,con]={classic:[.12,.92,1.06],fade:[.23,.65,.82],mono:[0,0,1.15]}[look];
+      const brightness=2**Number(ev.value);
+      for(let i=0;i<data.length;i+=4){
+        const r=data[i],g=data[i+1],b=data[i+2];
+        const a=r+sep*(-.607*r+.769*g+.189*b);
+        const c=g+sep*(.349*r-.314*g+.168*b);
+        const d=b+sep*(.272*r+.534*g-.869*b);
+        const offset=(.2126*a+.7152*c+.0722*d)*(1-sat);
+        data[i]=((sat*a+offset-127.5)*con+127.5)*brightness;
+        data[i+1]=((sat*c+offset-127.5)*con+127.5)*brightness;
+        data[i+2]=((sat*d+offset-127.5)*con+127.5)*brightness;
+      }
+      ctx.putImageData(pixels,0,0);
     }
-  });
-  thumb.addEventListener('click', () => {
-    if (!lastPhoto) return;
-    document.querySelector('#waist-review-image').src = lastPhoto.src;
-    document.querySelector('#waist-review-meta').textContent = lastPhoto.label;
-    document.querySelector('#waist-download').href = lastPhoto.src;
-    review.showModal();
-  });
-  document.querySelector('[data-close-review]').addEventListener('click', () => review.close());
-  review.addEventListener('close', () => thumb.focus({preventScroll: true}));
-  update();
-})();
+    const label='WAIST     '+looks[look][1]+' '+looks[look][0]+'     '+exposure();
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.95));
+    if(photoUrl) URL.revokeObjectURL(photoUrl);
+    photoUrl=URL.createObjectURL(blob);
+    one('#print img').src=one('#print a').href=photoUrl;
+    one('#print figcaption').textContent=label;
+    if (!reduced.matches) one('.viewfinder').animate([{opacity:.1},{opacity:1}],{duration:380});
+    one('#print').showModal();
+  }catch{
+    shutter.textContent='重试拍摄';
+  }finally{shutter.disabled=false}
+};
+adjust();

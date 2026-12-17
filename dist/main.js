@@ -1,141 +1,56 @@
-const albumViews = [...document.querySelectorAll("[data-album]")];
-const albumIndex = document.querySelector("#album-index");
-const lightbox = document.querySelector(".lightbox");
-let currentGroup = [];
-let currentPhoto = 0;
-let photoTrigger;
-
-const viewControls = document.querySelector(".view-switch");
-const sheet = document.querySelector(".contact-sheet");
-
-function prepareIndex() {
-  const groups = [...albumIndex.querySelectorAll(".album-card")];
-  for (const card of groups) {
-    const album = document.getElementById(card.hash.slice(1));
-    const pictures = [...album.querySelectorAll("figure")];
-    const cover = card.querySelector(".album-cover");
-    const lead = cover.querySelector("img");
-    const scrim = document.createElement("span");
-    scrim.className = "peek-progress";
-    scrim.setAttribute("aria-hidden", "true");
-    const peek = pictures.map(figure => {
-      const thumb = figure.cloneNode(true);
-      const thumbnail = thumb.querySelector("img");
-      thumbnail.loading = "lazy";
-      thumb.querySelector(".photo-open").removeAttribute("data-editorial-motion");
-      sheet.append(thumb);
-      scrim.append(document.createElement("i"));
-      if (thumbnail.src === lead.src) return null;
-      const image = thumbnail.cloneNode();
-      image.className = "peek";
-      image.alt = "";
-      cover.append(image);
-      return image;
-    });
-    cover.append(scrim);
-    let last = -1;
-    const reset = () => {
-      peek[last]?.classList.remove("shown");
-      scrim.children[last]?.classList.remove("active");
-      last = -1;
-    };
-    cover.addEventListener("pointermove", event => {
-      if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const bounds = cover.getBoundingClientRect();
-      const index = Math.max(0, Math.min(peek.length-1, Math.floor((event.clientX-bounds.left)/bounds.width*peek.length)));
-      if (last === index) return;
-      reset();
-      last = index;
-      peek[index]?.classList.add("shown");
-      scrim.children[index].classList.add("active");
-    });
-    cover.addEventListener("pointerleave",reset);
+const lightbox=one('#lightbox');
+if (lightbox) {
+  const enlarged=one('#lightbox-image');
+  const gallery=one('.photos');
+  let visible=[],index=0;
+  function show(next){
+    index=(next+visible.length)%visible.length;
+    const photo=visible[index];
+    enlarged.src=photo.href;
+    enlarged.alt=one('img',photo).alt;
+    one('p',lightbox).textContent=one('span',photo).textContent+'　'+(index+1)+' / '+visible.length;
+    if(!reduced.matches) enlarged.animate([{opacity:.2,transform:'scale(.985)'},{opacity:1,transform:'none'}],{duration:360,easing:'ease-out'});
   }
-  viewControls.hidden = false;
-  viewControls.querySelectorAll("button").forEach(button => {
-    button.addEventListener("click", () => {
-      if (button.getAttribute("aria-pressed") === "true") return;
-      const url = new URL(location.href);
-      url.hash = button.dataset.view === "grid" ? "grid" : "";
-      history.replaceState(null,"",url);
-      renderAlbum();
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const gallery = sheet.hidden ? albumIndex.querySelector(".album-grid") : sheet;
-        gallery.animate([{opacity:.35,clipPath:"inset(0 0 20%)"},{opacity:1,clipPath:"inset(0)"}],
-          {duration:520,easing:"cubic-bezier(.22,.8,.24,1)"});
-      }
+  function selectGroup(){
+    const target=all('.tabs a').find(a=>a.hash===location.hash) || one('.tabs a');
+    all('.tabs a').forEach(a=>{
+      if (a===target) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
     });
-  });
-}
-if (albumIndex) prepareIndex();
-
-function renderAlbum() {
-  if (!albumIndex) return;
-  const id = location.hash.slice(1);
-  const showGrid = id === "grid";
-  sheet.hidden = !showGrid;
-  albumIndex.querySelector(".album-grid").hidden = showGrid;
-  viewControls.querySelectorAll("button").forEach(button => {
-    button.setAttribute("aria-pressed", String((button.dataset.view === "grid") === showGrid));
-  });
-  const selected = albumViews.find(view => view.id === id);
-  albumIndex.hidden = Boolean(selected);
-  albumViews.forEach(view => { view.hidden = view !== selected; });
-  document.title = selected ? selected.querySelector("h1").textContent + "｜苗志国 Daydreamer" : "摄影｜苗志国 Daydreamer";
-}
-renderAlbum();
-window.addEventListener("hashchange", () => {
-  renderAlbum();
-  if (albumIndex) window.scrollTo({top: 0, behavior: "instant"});
-});
-
-function displayPhoto(index) {
-  currentPhoto = (index + currentGroup.length) % currentGroup.length;
-  const trigger = currentGroup[currentPhoto];
-  const image = trigger.querySelector("img");
-  const target = document.querySelector("#lightbox-image");
-  if (lightbox.open && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    target.animate([{opacity:.45,scale:.987},{opacity:1,scale:1}],{duration:350,easing:"ease-out"});
+    visible=all('.shot').filter(photo=>{
+      photo.hidden=target.hash!=='#grid' && target.hash!=='#'+photo.dataset.group;
+      return !photo.hidden;
+    });
+    gallery.classList.toggle('series',visible.length===4);
+    if(!reduced.matches) visible.forEach((photo,i)=>one('img',photo).animate([
+      {clipPath:'inset(0 0 96% 0)',scale:1.06},{clipPath:'inset(0)',scale:1}
+    ],{duration:630,delay:i*30,fill:'backwards',easing:'cubic-bezier(.22,.7,.24,1)'}));
+    if(lightbox.open)lightbox.close();
   }
-  target.src = image.src;
-  target.alt = image.alt;
-  document.querySelector("#lightbox-title").textContent = trigger.closest("figure").querySelector("figcaption span").textContent;
-  document.querySelector("#lightbox-count").textContent = String(currentPhoto + 1).padStart(2, "0") + " / " + String(currentGroup.length).padStart(2, "0");
-}
-document.querySelectorAll(".photo-open").forEach(button => {
-  button.addEventListener("click", () => {
-    photoTrigger = button;
-    currentGroup = [...button.closest("[data-album], .contact-sheet").querySelectorAll(".photo-open")];
-    displayPhoto(currentGroup.indexOf(button));
+  all('.shot').forEach(photo=>photo.onclick=event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||!lightbox.showModal)return;
+    event.preventDefault();
+    show(visible.indexOf(photo));
     lightbox.showModal();
   });
-});
-if (lightbox) {
-  document.querySelector("[data-close-photo]").addEventListener("click", () => lightbox.close());
-  document.querySelector("[data-prev-photo]").addEventListener("click", () => displayPhoto(currentPhoto - 1));
-  document.querySelector("[data-next-photo]").addEventListener("click", () => displayPhoto(currentPhoto + 1));
-  lightbox.addEventListener("keydown", event => {
-    if (event.key === "ArrowRight") { event.preventDefault(); displayPhoto(currentPhoto + 1); }
-    if (event.key === "ArrowLeft") { event.preventDefault(); displayPhoto(currentPhoto - 1); }
-  });
-  lightbox.addEventListener("close", () => photoTrigger?.focus({preventScroll: true}));
-  let touchStart;
-  const image = document.querySelector("#lightbox-image");
-  image.addEventListener("touchstart", event => { touchStart = event.changedTouches[0].clientX; }, {passive: true});
-  image.addEventListener("touchend", event => {
-    const distance = event.changedTouches[0].clientX - touchStart;
-    if (Math.abs(distance) > 50) displayPhoto(currentPhoto + (distance < 0 ? 1 : -1));
-  }, {passive: true});
+  one('.prev').onclick=()=>show(index-1);
+  one('.next').onclick=()=>show(index+1);
+  lightbox.onkeydown=event=>{
+    if (event.key==='ArrowLeft')show(index-1);
+    if (event.key==='ArrowRight')show(index+1);
+  };
+  gesture(enlarged,n=>show(index+n));
+  addEventListener('hashchange',selectGroup);
+  selectGroup();
 }
-
-document.querySelector("[data-copy-email]")?.addEventListener("click", async event => {
-  const button = event.currentTarget;
-  const status = document.querySelector(".copy-status");
+one('[data-copy-email]')?.addEventListener('click',async event=>{
+  const btn=event.currentTarget, status=one('.copy-status');
   try {
-    await navigator.clipboard.writeText("2466256412@qq.com");
-    button.textContent = "已复制";
-    status.textContent = "邮箱已复制，可以粘贴到邮件或聊天中。";
+    await navigator.clipboard.writeText(one('.email a').textContent);
+    btn.textContent='已复制';
+    status.textContent='邮箱已复制';
+    setTimeout(()=>{btn.textContent='复制邮箱';status.textContent=''},2500);
   } catch {
-    status.textContent = "请长按或选中上方邮箱地址复制。";
+    status.textContent='请长按或选中邮箱地址复制';
   }
 });

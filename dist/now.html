@@ -1,70 +1,50 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="苗志国的汽车机械与摄影科普短片，听本田 S2000、Supra 和地狱猫的车声，看懂升挡、涡轮和机械增压。" />
-    <meta name="theme-color" content="#f8f7f3" />
-    <meta name="author" content="苗志国" />
-    <link rel="canonical" href="https://miaozhiguo0719.github.io/now.html" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Daydreamer" />
-    <meta property="og:title" content="短片｜苗志国 Daydreamer" />
-    <meta property="og:description" content="汽车机械与摄影原理，两组动画短片。" />
-    <meta property="og:url" content="https://miaozhiguo0719.github.io/now.html" />
-    <meta property="og:image" content="https://miaozhiguo0719.github.io/assets/videos/s2000-poster.jpg" />
-    <title>短片｜苗志国 Daydreamer</title>
-    <link rel="icon" href="./iris.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261217-1" />
-    <link rel="stylesheet" href="./films.css?v=20261217-1" />
-    <script src="./films.js?v=20261217-1" defer></script>
-  <link rel="stylesheet" href="./editorial-motion.css?v=20261217-1" />
-    <script src="./editorial-motion.js?v=20261217-1" defer></script>
-    <script src="./site.js?v=20261217-1" defer blocking="render"></script>
-  </head>
-<body>
-  <a class="skip-link" href="#main">跳到正文</a>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="logo" href="./index.html" aria-label="苗志国 Daydreamer，返回首页"><span class="iris" aria-hidden="true"></span>Daydreamer</a>
-      <nav aria-label="主导航"><a href="./index.html">首页</a><a href="./works.html">摄影</a><a href="./now.html" aria-current="page">短片</a><a href="./design.html">设计</a><a href="./about.html">关于</a></nav>
-      <div class="site-meta">
-        <span class="local-time" hidden>成都 <time></time></span>
-        <a class="header-contact" href="mailto:2466256412@qq.com">联系我 <span class="arrow ne" aria-hidden="true"></span></a>
-      </div>
-    </div>
-    <span class="site-progress" aria-hidden="true"></span>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100f12">
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <title>短片｜苗志国 Daydreamer</title>
+  <meta name="description" content="听 Supra、S2000 和地狱猫的引擎声，看机械原理动画。另收录光圈、快门和 ISO 摄影原理短片。">
+  <link rel="canonical" href="https://miaozhiguo0719.github.io/now.html">
+  <meta property="og:title" content="短片｜苗志国 Daydreamer">
+  <meta property="og:description" content="听 Supra、S2000 和地狱猫的引擎声，看机械原理动画。另收录光圈、快门和 ISO 摄影原理短片。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://miaozhiguo0719.github.io/now.html">
+  <meta property="og:image" content="https://miaozhiguo0719.github.io/assets/studio/supra.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./iris.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/geist-medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=20261217-2">
+  <link rel="stylesheet" href="./films.css?v=20261217-2">
+  <script defer src="./site.js?v=20261217-2"></script>
+  <script defer src="./films.js?v=20261217-2"></script>
+</head>
+<body class="now">
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <a class="logo" href="./index.html" aria-label="苗志国 Daydreamer 首页"><svg viewBox="0 0 48 36" fill="currentColor" aria-hidden="true"><path d="M0 34 13 2h7L7 34zm11 0L24 2h7L18 34zm11 0L35 2c19 4 11 32-13 32Z"/></svg>Daydreamer</a>
+    <nav aria-label="主导航"><a href="./index.html">首页</a><a href="./now.html" aria-current="page">短片</a><a href="./design.html">设计</a><a href="./works.html">摄影</a><a href="./about.html">关于</a></nav>
+    <a class="contact" href="mailto:2466256412@qq.com">联系我 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   </header>
-<main id="main" class="site-main film-page">
-  <header class="film-head">
-    <div><p class="overline">Films</p><h1>短片集</h1></div>
-    <nav class="view-switch" aria-label="短片系列">
-      <a href="#s2000" data-category="cars" aria-current="true">汽车机械</a>
-      <a href="#aperture" data-category="cameras">摄影原理</a>
-    </nav>
-  </header>
-  <section class="screening" aria-label="短片放映">
-    <div class="player-stage">
-      <video id="player" controls playsinline preload="none" width="900" height="1600" poster="./assets/videos/s2000-poster.jpg" src="./assets/videos/s2000.mp4" aria-label="本田 S2000，升挡后为什么还在飙高音？"></video>
+<main id="main" class="cinema" data-show="supra">
+    <div class="halo"></div>
+    <div class="selection">
+      <nav class="tabs" aria-label="短片类型"><a href="#supra" data-category="cars" aria-current="true">汽车机械</a><a href="#aperture" data-category="cameras">摄影原理</a></nav>
+      <div class="playlist"><div data-collection="cars"><a href="#supra" data-film="supra"><img src="./assets/studio/supra.webp" alt=""><span>Supra</span><time>00:28</time></a>
+<a href="#s2000" data-film="s2000"><img src="./assets/studio/s2000.webp" alt=""><span>S2000</span><time>00:33</time></a>
+<a href="#hellcat" data-film="hellcat"><img src="./assets/studio/hellcat.webp" alt=""><span>地狱猫</span><time>00:32</time></a>
+</div><div data-collection="cameras" hidden><a href="#aperture" data-film="aperture"><img src="./assets/videos/photography-aperture-poster.jpg" alt=""><span>光圈</span><time>00:44</time></a>
+<a href="#shutter" data-film="shutter"><img src="./assets/videos/photography-shutter-poster.jpg" alt=""><span>快门</span><time>00:40</time></a>
+<a href="#iso" data-film="iso"><img src="./assets/videos/photography-iso-poster.jpg" alt=""><span>ISO</span><time>00:44</time></a>
+</div></div>
     </div>
-    <div class="playlist" aria-label="选片">
-      <div class="shelf" data-collection="cars">
-        <a href="#s2000" data-film="s2000" aria-current="true"><img src="./assets/videos/s2000-still.jpg" alt="" /><span>本田 S2000<small>00:33</small></span></a>
-        <a href="#supra" data-film="supra"><img src="./assets/videos/supra-still.jpg" alt="" /><span>丰田 Supra<small>00:28</small></span></a>
-        <a href="#hellcat" data-film="hellcat"><img src="./assets/videos/hellcat-still.jpg" alt="" /><span>道奇地狱猫<small>00:32</small></span></a>
-      </div>
-      <div class="shelf" data-collection="cameras" hidden>
-        <a href="#aperture" data-film="aperture"><img src="./assets/videos/photography-aperture-poster.jpg" alt="" /><span>光圈与虚化<small>00:44</small></span></a>
-        <a href="#shutter" data-film="shutter"><img src="./assets/videos/photography-shutter-poster.jpg" alt="" /><span>快门与时间<small>00:40</small></span></a>
-        <a href="#iso" data-film="iso"><img src="./assets/videos/photography-iso-poster.jpg" alt="" /><span>ISO 与亮度<small>00:44</small></span></a>
-      </div>
+    <div class="theater">
+      <video id="player" controls playsinline preload="none" poster="./assets/videos/supra-poster.jpg" src="./assets/videos/supra-final.mp4" aria-label="丰田 Supra，松开油门，嘟嘟声从哪来？"></video>
     </div>
     <div class="film-details">
-      <div class="film-intro" aria-live="polite" aria-atomic="true">
-        <p id="production">本田 S2000　/　2026.12</p>
-        <h2 id="film-title">升挡后为什么还在飙高音？</h2>
-        <p id="film-description">从三声轰油开始，跟着鼓点走进发动机。对照两次升挡，听听转速落在哪里。</p>
-      </div>
+      <div class="film-intro"><h1 id="film-title" aria-live="polite">松开油门，嘟嘟声从哪来？</h1></div>
       <div class="audio-guide" hidden>
         <div class="wave-bar">
           <button type="button" class="listen" aria-label="播放短片"><span aria-hidden="true"></span></button>
@@ -76,23 +56,19 @@
         </div>
         <div class="chapters" aria-label="跳到片段"></div>
       </div>
-      <details class="notes">
-        <summary>制作与素材来源</summary>
-        <div id="credits"></div>
-      </details>
-      <a class="text-link" id="film-source" href="./assets/videos/s2000.mp4">单独打开视频 <i class="arrow ne" aria-hidden="true"></i></a>
+      <div class="footnotes">
+        <button class="more" data-credits>制作与素材</button>
+        <a class="more" id="film-source" href="./assets/videos/supra-final.mp4">单独打开 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
     </div>
-  </section>
-  <noscript>
-    <style>.playlist,.view-switch,.notes{display:none!important}</style>
-    <p>其他短片　<a href="./assets/videos/supra.mp4">丰田 Supra</a>　<a href="./assets/videos/hellcat.mp4">道奇地狱猫</a>　<a href="./assets/videos/photography-aperture.mp4">光圈</a>　<a href="./assets/videos/photography-shutter.mp4">快门</a>　<a href="./assets/videos/photography-iso.mp4">ISO</a></p>
-  </noscript>
-  <template id="s2000-credits">
+    <dialog class="notes"><button class="circle close" aria-label="关闭" data-close><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><h2 id="production"></h2><p id="film-description"></p><div id="credits"></div></dialog>
+    <noscript><style>.selection,.footnotes{display:none}</style><a href="./assets/videos/supra-final.mp4">Supra</a>　<a href="./assets/videos/s2000.mp4">S2000</a>　<a href="./assets/videos/hellcat.mp4">地狱猫</a>　<a href="./assets/videos/photography-aperture.mp4">光圈</a>　<a href="./assets/videos/photography-shutter.mp4">快门</a>　<a href="./assets/videos/photography-iso.mp4">ISO</a></noscript>
+    <template id="s2000-credits">
     <p>以初代日规 S2000 的齿比演示两种升挡时机。用合成鼓点衔接真实轰油声，转速表按原厂数据推算，机械动作放慢展示。</p>
     <p>车声取自 Y Racing 的 <a href="https://youtu.be/aTd8viYxxnU">HONDA S2000 VTEC フル加速サウンド</a>，经剪辑、均衡、混音及局部变调。<a href="https://commons.wikimedia.org/wiki/File:Honda_S2000_-_engine_and_exhaust_sound_(YouTube_aTd8viYxxnU).opus">录音出处</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
   </template>
   <template id="supra-credits">
-    <p>参考像素工程局（yangchun4004）的同题视频，重新制作车身动画、三维涡轮剖面和气流演示。网站版重新合成了轰油、压力脉冲和泄压的声音，用于听感对比。</p>
+    <p>原片及音轨来自像素工程局（yangchun4004）。此版保留原声，用 AI 辅助制作车身素材，重新绘制行驶动画、涡轮剖面与气流路径。</p>
   </template>
   <template id="hellcat-credits">
     <p>沿着皮带走进双螺杆增压器，用简化剖面表现空气受到挤压的过程。声音取自 Pole Position Production 的 <a href="https://pole.se/product/dodge-challenger-hellcat-2015/">Hellcat 录音</a>，经剪辑、均衡和节奏处理。</p>
@@ -100,20 +76,5 @@
   </template>
   <template id="cameras-credits"><p>借助 AI 完成分镜、代码动画和配乐。用简化模型演示光路、运动与成像，画面采用字幕讲解。</p></template>
 </main>
-  <footer class="site-footer">
-    <div class="site-footer-inner">
-      <div class="footer-identification">
-        <a class="footer-wordmark" href="./index.html"><span class="iris" aria-hidden="true"></span>Daydreamer</a>
-        <p>© 苗志国　·　成都</p>
-      </div>
-      <nav class="footer-links" aria-label="页脚导航">
-        <a href="./works.html">摄影</a>
-        <a href="./now.html">短片</a>
-        <a href="./design.html">设计</a>
-        <a href="./about.html">关于</a>
-        <a href="mailto:2466256412@qq.com">2466256412@qq.com <span class="arrow ne" aria-hidden="true"></span></a>
-      </nav>
-    </div>
-  </footer>
 </body>
 </html>

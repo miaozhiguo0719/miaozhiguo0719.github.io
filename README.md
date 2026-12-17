@@ -1,6 +1,6 @@
 # Daydreamer
 
-苗志国的个人网站，收录摄影作品，以及正在发生的视频与数字创作。
+苗志国的个人网站，收录汽车机械与摄影原理短片、交互设计和摄影作品。
 
 网站使用原生 HTML、CSS 和 JavaScript 制作，发布内容位于 `dist/`。推送到 `main` 分支后，GitHub Actions 会自动更新 GitHub Pages。
 

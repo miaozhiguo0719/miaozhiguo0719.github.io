@@ -1,71 +1,42 @@
-const readingBar = document.querySelector(".site-progress");
+const one = (selector, root = document) => root.querySelector(selector);
+const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-const localClock = document.querySelector(".local-time");
-if (localClock) {
-  const format = new Intl.DateTimeFormat("zh-CN", {
-    hour: "2-digit", minute: "2-digit", timeZone: "Asia/Shanghai", hourCycle: "h23"
+all('dialog').forEach(dialog => {
+  one('[data-close]', dialog)?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
   });
-  const tellTime = () => { localClock.querySelector("time").textContent = format.format(Date.now()); };
-  tellTime();
-  localClock.hidden = false;
-  setInterval(tellTime, 15000);
-}
-
-const cover = document.querySelector(".exhibition");
-if (readingBar) {
-  let queued = false;
-
-  const measureProgress = () => {
-    queued = false;
-    if (cover) document.body.classList.toggle("past-cover", scrollY > 40);
-    const remaining = document.documentElement.scrollHeight - innerHeight;
-    const progress = remaining > 0 ? Math.max(0, Math.min(1, scrollY / remaining)) : 0;
-    readingBar.style.setProperty("--reading-progress", progress);
-  };
-
-  const scheduleProgress = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(measureProgress);
-  };
-
-  window.addEventListener("scroll", scheduleProgress, { passive: true });
-  window.addEventListener("resize", scheduleProgress, { passive: true });
-  window.addEventListener("pageshow", scheduleProgress);
-  if ("ResizeObserver" in window) new ResizeObserver(scheduleProgress).observe(document.body);
-  measureProgress();
-}
-
-const artworkCases = {
-  "design-duo.html": { key: "waist", indexes: ["", "index.html", "design.html"] },
-  "design-nothing.html": { key: "nothing", indexes: ["design.html"] },
-};
-
-function matchArtwork(otherUrl, transition) {
-  if (!otherUrl || !transition) return;
-  const other = new URL(otherUrl, location.href);
-  if (other.origin !== location.origin) return;
-
-  const page = location.pathname.split("/").pop();
-  const destination = other.pathname.split("/").pop();
-  const artwork = artworkCases[page] ?? artworkCases[destination];
-  const index = artworkCases[page] ? destination : page;
-  if (!artwork?.indexes.includes(index)) return;
-
-  const image = document.querySelector(`[data-portfolio-art="${artwork.key}"]`);
-  if (!image) return;
-  const bounds = image.getBoundingClientRect();
-  if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
-  const reveal = image.closest('[data-editorial-motion="pending"]');
-  if (reveal) reveal.dataset.editorialMotion = "visible";
-  image.style.viewTransitionName = "portfolio-artwork";
-  const reset = () => image.style.removeProperty("view-transition-name");
-  transition.finished.then(reset, reset);
-}
-
-window.addEventListener("pageswap", event => {
-  matchArtwork(event.activation?.entry?.url, event.viewTransition);
+  dialog.addEventListener('close', () => one('video',dialog)?.pause());
 });
-window.addEventListener("pagereveal", event => {
-  matchArtwork(window.navigation?.activation?.from?.url, event.viewTransition);
+addEventListener('pagehide', () => all('video').forEach(media => media.pause()));
+
+function gesture(node, step) {
+  let start;
+  node.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  node.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = start.clientX - end.clientX;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(start.clientY - end.clientY)*1.35) {
+      step(Math.sign(dx));
+      if (event.cancelable) event.preventDefault();
+    }
+    start = null;
+  }, {passive:false});
+  node.addEventListener('touchcancel', () => start = null);
+}
+all('.stage,.diptych>a,.model,.portrait').forEach(node => {
+  function update(x,y){
+    node.style.setProperty('--mx', x.toFixed(3));
+    node.style.setProperty('--my', y.toFixed(3));
+  }
+  node.addEventListener('pointermove', event => {
+    if (reduced.matches || event.pointerType !== 'mouse') return;
+    const box = node.getBoundingClientRect();
+    update(2*(event.clientX-box.left)/box.width-1, 2*(event.clientY-box.top)/box.height-1);
+  });
+  node.addEventListener('pointerleave', () => update(0,0));
 });

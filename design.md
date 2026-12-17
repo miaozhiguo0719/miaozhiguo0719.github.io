@@ -1,22 +1,15 @@
-# Design: Daydreamer
+# Daydreamer
 
-Daydreamer presents 苗志国’s photography, design cases and short films as a single personal portfolio. The entry pages share navigation, type, spacing and control states. GitHub Pages serves the site from `dist/`.
+苗志国的个人网站。主导航依次为首页、短片、设计、摄影、关于。保留既有 HTML 文件名、相册链接和影片锚点。GitHub Pages 从 `dist/` 发布，页面直接使用 HTML、CSS 和浏览器原生脚本。
 
-## Visual system
+## 页面
 
-- Full-bleed photographic covers, warm paper, dark ink and a muted copper highlight. The header switches from white over photographs to ink on paper when the cover scrolls away.
-- Hedvig Letters Serif and Chinese serif type for editorial titles, Geist and system sans for navigation and reading. Monospace for timecodes. The content width and grid spacing use shared tokens.
-- Media remains in its original color. Preserve the useful parts of each work when cropping. Show complete design boards in case views and the image viewer.
-- Use fine rules, small corner radii and contrast to separate content. The iris mark identifies the home link and the favicon.
+- 首页是一屏三张作品海报。以 Supra、WAIST、Nothing 的原始素材或交互模型为主体。缩略图、方向键、左右拖动或滑动切换作品。点击汽车直接播放，用户操作前不加载视频。没有自动轮播。
+- 短片使用原生播放器，波形按成片的实际音量分布绘制。三个汽车章节可直接跳转。标题只保留问题，资料面板收纳说明和署名。首页与短片页的 Supra 均指向同一份原声成片。
+- 两个设计共用 `studio.css` 中的设备。WAIST 在预设照片上模拟取景与曝光，支持导出 JPG。Nothing 将点阵同步到背板和可下载的 PNG 包装图。原始概念展板和初版文件在「设计手稿」内。
+- 摄影用一页十二张照片，三组筛选。大图按当前分组浏览。关于页保留简介和邮件联系。
+- 统一使用 Geist、中文系统字体和深色背景，颜色随作品切换。支持跨页面的浏览器用视图过渡衔接设备和导航。减少动态效果偏好下停用入场、视差与循环动效。
 
-## Pages and interaction
+## 验证
 
-- Home opens with five full-screen covers. Each title links to its album or film. Support thumbnails, buttons, arrow keys and swipes. Preview short excerpts on hover and keyboard focus.
-- The photography index switches between a series list with four-frame previews and a full contact sheet. Keep album hash links, original image proportions in the albums and keyboard-accessible full-screen viewing.
-- The design index and cases lead with actual artwork and use text to explain the design. Rights and attribution live on the case pages. The WAIST prototype retains its own product interface.
-- Films groups automobile mechanics and photography into two series. Episode hashes open the selected film. Each waveform samples the web soundtrack and the car films have timed chapter links. About uses the original portrait and a short editorial layout.
-- Give pages a shared reading-progress line. Use short entrances and same-origin view transitions where supported. Preserve native links, media controls and readable content without JavaScript. Respect reduced-motion settings.
-
-## Source
-
-`dist/tokens.css` defines the palette, type and spacing. `dist/styles.css` defines shared chrome. Page-specific layout styles and scripts sit with the pages in `dist/`.
+发布前用支持 HTTP Range 的静态服务器预览。检查六条影片的播放和定位、移动端滑动、键盘切换、相册、点阵拖画、导出和邮箱复制。更新音轨后同步重算波形，并核对交付文件与线上文件的校验值。
