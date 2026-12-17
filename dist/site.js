@@ -1,10 +1,23 @@
 const readingBar = document.querySelector(".site-progress");
 
+const localClock = document.querySelector(".local-time");
+if (localClock) {
+  const format = new Intl.DateTimeFormat("zh-CN", {
+    hour: "2-digit", minute: "2-digit", timeZone: "Asia/Shanghai", hourCycle: "h23"
+  });
+  const tellTime = () => { localClock.querySelector("time").textContent = format.format(Date.now()); };
+  tellTime();
+  localClock.hidden = false;
+  setInterval(tellTime, 15000);
+}
+
+const cover = document.querySelector(".exhibition");
 if (readingBar) {
   let queued = false;
 
   const measureProgress = () => {
     queued = false;
+    if (cover) document.body.classList.toggle("past-cover", scrollY > 40);
     const remaining = document.documentElement.scrollHeight - innerHeight;
     const progress = remaining > 0 ? Math.max(0, Math.min(1, scrollY / remaining)) : 0;
     readingBar.style.setProperty("--reading-progress", progress);

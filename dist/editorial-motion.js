@@ -5,16 +5,15 @@
   const root = document.documentElement;
   const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const targets = new Set();
-  const filmAnimations = new Set();
   let observer;
   let enabled = false;
 
   const groups = [
     ["heading", ".compact-heading h1, .design-heading h1, .design-case-heading h1, .album-heading h1"],
     ["caption", ".compact-heading > p, .design-heading > p, .design-case-heading > p, .design-case-heading .case-facts, .album-heading > p"],
-    ["frame", ".album-cover, .album-photos .photo-open, .design-project-art, .design-case-gallery .design-zoom, .film-screen, .about-portrait > img, .editing-study video"],
+    ["frame", ".album-cover, .album-photos .photo-open, .design-project-art, .design-case-gallery .design-zoom, .portrait-frame img"],
     ["caption", ".album-card-title, .album-card > p, .album-photos figcaption, .design-project-title, .design-project-description, .design-case-gallery figcaption, .about-portrait figcaption"],
-    ["text", ".study-copy, .film-information, .about-text > h2, .about-text > p, .about-text > .inline-link, .about-facts, .profile-contact-intro, .design-brief, .design-prototype, .design-decisions article, .design-provenance, .design-credit-line"],
+    ["text", ".about-text > h2, .about-text > p, .about-text > .inline-link, .about-facts, .profile-contact-intro, .design-brief, .design-prototype, .design-decisions article, .design-provenance, .design-credit-line"],
   ];
 
   const isShown = element => !element.closest("[hidden]") && element.getClientRects().length > 0;
@@ -33,8 +32,6 @@
   function release() {
     enabled = false;
     observer?.disconnect();
-    filmAnimations.forEach(animation => animation.cancel());
-    filmAnimations.clear();
     root.classList.remove("editorial-motion");
     for (const element of targets) {
       element.removeAttribute("data-editorial-motion");
@@ -96,28 +93,6 @@
     if (!event.target.matches(":focus-visible")) return;
     const element = event.target.closest("[data-editorial-motion]");
     if (element) reveal(element, true);
-  });
-
-  let selectedFilm = main.querySelector('[data-film][aria-pressed="true"]')?.dataset.film;
-  main.addEventListener("click", event => {
-    const button = event.target.closest("[data-film]");
-    if (!button || button.dataset.film === selectedFilm) return;
-    selectedFilm = button.dataset.film;
-    if (!enabled || preference.matches) return;
-    for (const selector of ["#film-title", "#film-description"]) {
-      const element = main.querySelector(selector);
-      if (!element?.animate) continue;
-      element.getAnimations().forEach(animation => animation.cancel());
-      const animation = element.animate([
-        {opacity: 0.35, translate: "0 7px"},
-        {opacity: 1, translate: "0 0"},
-      ], {duration: 480, easing: "cubic-bezier(.22, 1, .36, 1)"});
-      filmAnimations.add(animation);
-      animation.finished.then(
-        () => filmAnimations.delete(animation),
-        () => filmAnimations.delete(animation),
-      );
-    }
   });
 
   preference.addEventListener("change", () => {

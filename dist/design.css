@@ -26,15 +26,15 @@
   border-bottom: 1px solid var(--line);
   margin-bottom: 36px;
 }
-.design-heading .design-index-label {
-  font-family: var(--font-mono);
+.design-index .design-heading .design-index-label {
+  font-family: var(--font-body);
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.25;
   color: var(--muted);
-  margin: 0 0 24px;
+  margin: 0 0 16px;
 }
-.design-heading h1 {
-  font-size: clamp(52px, 6.7vw, 104px);
+.design-index .design-heading h1 {
+  font: 400 clamp(44px,4.5vw,76px)/1.12 var(--font-display);
   max-width: none;
 }
 .design-heading > p {
@@ -690,7 +690,7 @@
     font-size: clamp(46px, 9.4vw, 72px);
     line-height: 1.08;
   }
-  .design-heading .design-index-label {
+  .design-index .design-heading .design-index-label {
     margin-bottom: 20px;
     font-size: 11px;
   }
@@ -908,4 +908,16 @@
     transition: none;
     transform: none;
   }
+}
+
+.design-case .design-case-heading h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.18;
+}
+.design-project-waist,.design-project-art.nothing,.design-zoom { border-radius: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .design-project-art img { transition: transform .96s var(--ease-out); }
+  .design-project:hover .design-project-art img { transform: scale(1.022); }
 }

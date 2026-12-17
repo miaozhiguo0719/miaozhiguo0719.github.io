@@ -42,7 +42,6 @@ html.editorial-motion [data-editorial-motion]:focus-visible {
 .album-card,
 .design-project,
 .copy-email,
-.film-playlist button,
 .icon-button,
 .design-viewer button,
 .design-prototype > a {
@@ -54,7 +53,6 @@ html.editorial-motion [data-editorial-motion]:focus-visible {
 .album-card:focus-visible,
 .design-project:focus-visible,
 .copy-email:focus-visible,
-.film-playlist button:focus-visible,
 .icon-button:focus-visible,
 .design-viewer button:focus-visible,
 .design-prototype > a:focus-visible {
@@ -73,9 +71,6 @@ html.editorial-motion [data-editorial-motion]:focus-visible {
   translate: 0 0;
 }
 
-.film-notes summary > span {
-  transition: transform 380ms var(--editorial-ease);
-}
 
 .lightbox[open] .lightbox-stage > img,
 .design-viewer[open] .design-viewer-stage > img {
@@ -128,14 +123,9 @@ html.editorial-motion [data-editorial-motion]:focus-visible {
   .album-card,
   .design-project,
   .copy-email,
-  .film-playlist button,
   .icon-button,
   .design-viewer button,
-  .design-prototype > a,
-  .film-notes summary > span {
-    transition: none;
-  }
-
+  .design-prototype > a { transition: none; }
   .lightbox[open] .lightbox-stage > img,
   .lightbox[open] .lightbox-bar,
   .lightbox[open] .lightbox-foot,
